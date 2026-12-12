@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ki.wink studios · makers of ki.desk</title>
+  <meta name="description" content="ki.wink studios is a Melbourne software studio. Our first product, ki.desk, is an on-premises logbook and register for security desks in commercial buildings.">
+  <meta name="theme-color" content="#123A32">
+  <link rel="canonical" href="https://kiwinkstudios.com/">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kiwinkstudios.com/">
+  <meta property="og:title" content="ki.wink studios · makers of ki.desk">
+  <meta property="og:description" content="ki.desk: the logbook and register for security desks in commercial buildings. Runs on your own server.">
+  <meta property="og:image" content="https://kiwinkstudios.com/assets/og-card.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root {
+      --pine: #123A32;
+      --pine-2: #0E2F28;
+      --pine-3: #1B4A40;
+      --lime: #A6E05A;
+      --coral: #FF6B57;
+      --paper: #F6F8F2;
+      --ink: #123A32;
+      --muted: #4E6A62;
+      --line: #DCE5D6;
+      --font: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.55;
+      font-size: 17px;
+    }
+    a { color: inherit; }
+    .wrap { width: min(1080px, 100% - 48px); margin-inline: auto; }
+    .dot { color: var(--coral); }
+
+    /* Hero */
+    .hero {
+      background:
+        radial-gradient(1200px 500px at 50% -10%, var(--pine-3), transparent 70%),
+        var(--pine);
+      color: #fff;
+      text-align: center;
+      padding: 72px 0 88px;
+    }
+    .hero img.logo { width: min(300px, 70vw); height: auto; display: block; margin: 0 auto 40px; }
+    .hero h1 {
+      font-size: clamp(28px, 4.2vw, 44px);
+      line-height: 1.15;
+      font-weight: 650;
+      letter-spacing: -0.01em;
+      margin: 0 auto 16px;
+      max-width: 20ch;
+    }
+    .hero p { color: #CFE0D8; max-width: 56ch; margin: 0 auto 32px; font-size: 18px; }
+    .btn {
+      display: inline-block;
+      background: var(--lime);
+      color: var(--pine);
+      font-weight: 650;
+      text-decoration: none;
+      padding: 13px 24px;
+      border-radius: 999px;
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(166,224,90,.25); }
+    .btn:focus-visible, a:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; }
+
+    /* Product */
+    section { padding: 80px 0; }
+    .eyebrow {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 650;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: #3F7A1F;
+      margin-bottom: 12px;
+    }
+    h2 { font-size: clamp(26px, 3.4vw, 36px); line-height: 1.2; margin: 0 0 16px; letter-spacing: -0.01em; }
+    .product-name { font-weight: 750; }
+    .lede { color: var(--muted); max-width: 62ch; margin: 0 0 40px; font-size: 18px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 16px;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .grid li {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 20px 20px 18px;
+    }
+    .grid h3 { margin: 0 0 6px; font-size: 17px; display: flex; align-items: center; gap: 10px; }
+    .grid h3::before {
+      content: "";
+      width: 10px; height: 10px; border-radius: 50%;
+      background: var(--lime);
+      box-shadow: 0 0 0 3px rgba(166,224,90,.25);
+      flex: none;
+    }
+    .grid p { margin: 0; color: var(--muted); font-size: 15px; }
+
+    /* Why */
+    .why { background: #fff; border-block: 1px solid var(--line); }
+    .points { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; }
+    .points h3 { margin: 0 0 6px; font-size: 19px; }
+    .points p { margin: 0; color: var(--muted); }
+
+    /* Contact */
+    .contact { text-align: center; }
+    .contact .card {
+      background: var(--pine);
+      color: #fff;
+      border-radius: 24px;
+      padding: 56px 24px;
+    }
+    .contact h2 { color: #fff; }
+    .contact p { color: #CFE0D8; max-width: 52ch; margin: 0 auto 28px; }
+    .mail { font-size: clamp(20px, 3vw, 26px); font-weight: 650; color: var(--lime); text-decoration: none; border-bottom: 2px solid rgba(166,224,90,.4); }
+    .mail:hover { border-bottom-color: var(--lime); }
+
+    footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+
+    @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <img class="logo" src="assets/ki-wink-logo.png" width="760" height="690" alt="ki.wink studios">
+      <h1>Calm, dependable software for the people who keep buildings safe.</h1>
+      <p>We're a small Melbourne software studio. Our first product, <strong>ki<span class="dot">.</span>desk</strong>, is the logbook and register for security desks in commercial buildings.</p>
+      <a class="btn" href="mailto:hello@kiwinkstudios.com">Get in touch</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="kidesk">
+      <div class="wrap">
+        <span class="eyebrow">Introducing</span>
+        <h2><span class="product-name">ki<span class="dot">.</span>desk</span>: everything the desk needs, in one place</h2>
+        <p class="lede">Paper logbooks, spreadsheets and sticky notes, replaced by one tidy app that the whole team uses from shift to shift. It runs on a computer in your own building, so your records stay with you.</p>
+        <ul class="grid">
+          <li><h3>Occurrence log</h3><p>Time-stamped entries for everything that happens on shift.</p></li>
+          <li><h3>Notices</h3><p>Standing instructions and alerts every officer sees.</p></li>
+          <li><h3>Contractor sign-in</h3><p>Who is on site, where, and when they left.</p></li>
+          <li><h3>Keys &amp; passes</h3><p>A register of what was issued, to whom, and what's still out.</p></li>
+          <li><h3>Shift handover</h3><p>A clean hand-off so nothing falls between shifts.</p></li>
+          <li><h3>Incident reports</h3><p>Structured reports ready for management and clients.</p></li>
+          <li><h3>Audits</h3><p>Patrols and checks recorded against what was planned.</p></li>
+          <li><h3>SOPs &amp; training</h3><p>Site procedures and sign-offs kept with the logs they relate to.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="why">
+      <div class="wrap points">
+        <div>
+          <h3>On your premises</h3>
+          <p>ki.desk runs on your own hardware inside the building. No cloud account to manage, and it keeps working if the internet doesn't.</p>
+        </div>
+        <div>
+          <h3>Licensed per site</h3>
+          <p>One straightforward licence for each building. No per-user seat counting as your roster changes.</p>
+        </div>
+        <div>
+          <h3>Built for the desk</h3>
+          <p>Designed around how security officers actually work a shift: quick to log, easy to hand over, clear to review.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="card">
+          <h2>Want an early look?</h2>
+          <p>ki.desk is nearly ready. If you manage a building or run a security team and would like to see it, we'd love to hear from you.</p>
+          <a class="mail" href="mailto:hello@kiwinkstudios.com">hello@kiwinkstudios.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 ki<span class="dot">.</span>wink studios · Melbourne, Australia</span>
+      <a href="mailto:hello@kiwinkstudios.com">hello@kiwinkstudios.com</a>
+    </div>
+  </footer>
+</body>
+</html>
